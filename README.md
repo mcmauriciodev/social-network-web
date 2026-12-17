@@ -1,27 +1,76 @@
-# Client
+# Social Network Web
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.6.6.
+Aplicacion web de red social construida con Angular 5. Consume la API REST de [social-network-api](https://github.com/mcmauriciodev/social-network-api) y ofrece las principales funciones de una comunidad: registro e inicio de sesion, perfiles de usuario, publicaciones, likes, seguimiento de usuarios y mensajes privados.
 
-## Development server
+## Funcionalidades
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- Registro, autenticacion y gestion de los datos del usuario.
+- Timeline con publicaciones propias y de usuarios seguidos.
+- Creacion de publicaciones con texto e imagen.
+- Likes y paginacion infinita en el timeline.
+- Busqueda y listado paginado de usuarios.
+- Perfiles con publicaciones y relaciones de seguimiento.
+- Mensajes privados recibidos y enviados.
+- Rutas protegidas para usuarios autenticados.
 
-## Code scaffolding
+## Tecnologias
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 5 y Angular CLI 1.6.6
+- TypeScript 2.5
+- RxJS
+- Angular Materialize y Bootstrap
+- Express para servir la compilacion en produccion
 
-## Build
+## Requisitos
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+El proyecto fue configurado originalmente para Node.js 6.11.0 y npm 3.10.10. Para mantener el entorno de la version original se recomienda usar un gestor de versiones de Node.
 
-## Running unit tests
+## Instalacion y desarrollo
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Instalar las dependencias:
 
-## Running end-to-end tests
+```bash
+npm install
+```
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+Ejecutar la compilacion con Express:
 
-## Further help
+```bash
+npm start
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+El servidor Express utiliza el puerto definido por `PORT` o el puerto `8080`. Para iniciar Angular con recarga automatica se puede ejecutar directamente:
+
+```bash
+ng serve
+```
+
+La aplicacion quedara disponible en `http://localhost:4200/`.
+
+## Compilacion
+
+Generar una compilacion de produccion:
+
+```bash
+npm run build
+```
+
+Los archivos compilados se guardan en `dist/` y `server.js` los sirve con Express.
+
+## Pruebas
+
+Pruebas unitarias con Karma:
+
+```bash
+npm test
+```
+
+Pruebas end-to-end con Protractor:
+
+```bash
+npm run e2e
+```
+
+## Configuracion de la API
+
+La URL base de la API se configura en `src/app/services/global.ts` mediante el objeto `GLOBAL.url`. Por defecto apunta a la instancia desplegada en Heroku.
